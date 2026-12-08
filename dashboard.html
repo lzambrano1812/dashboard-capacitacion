@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard de Capacitación</title>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#f4f7fb;
+    padding:20px;
+}
+
+h1{
+    color:#003366;
+    margin-bottom:20px;
+}
+
+.upload{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.kpis{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    text-align:center;
+    padding:20px;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#666;
+    font-size:15px;
+}
+
+.card h2{
+    color:#003366;
+    margin-top:8px;
+}
+
+.filters{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.filters input,
+.filters select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.chart-container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.table-container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#003366;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+.cumple{
+    color:green;
+    font-weight:bold;
+}
+
+.nocumple{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1
